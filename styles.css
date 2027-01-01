@@ -4546,3 +4546,84 @@ button {
   .choice-btn { min-height: 64px; font-size: 20px; padding: 16px 22px; }
   button, .choice-card, .option-card { min-height: 56px; }
 }
+
+/* ===== 画面改善: タブレットで大きく・1画面に収める ===== */
+@media (min-width: 768px) {
+  .topbar { padding: 6px 18px; }
+  .brand-btn { min-height: 46px; font-size: 17px; }
+  .mini-toggle { min-height: 44px; font-size: 15px; padding: 6px 14px; }
+  .page-wrap { max-width: 1160px; padding: 14px 18px 32px; }
+  .stage-shell { max-width: 1160px; padding: 10px 16px 28px; }
+  .stage-header-bar { padding: 8px 16px; margin-bottom: 10px; gap: 6px 12px; }
+  .crumb { font-size: 13px; padding: 4px 11px; }
+  .stage-card-main { padding: 16px 20px; }
+
+  /* 導入: 左に場面絵、右に説明 */
+  .intro-scene-stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .intro-scene-stack .scene-art-figure { margin: 0; }
+  .intro-scene-stack .scene-art-intro .scene-art-frame { max-width: none; }
+  .intro-scene-stack .scene-art-caption { font-size: 15px; padding: 6px 16px; }
+  .intro-layout { display: block; }
+  .intro-duo-chars { display: none; }
+  .intro-layout h2 { font-size: 31px !important; margin: 10px 0 8px !important; line-height: 1.3; }
+  .intro-layout p { font-size: 18px !important; line-height: 1.65; }
+  .objective-box, .year-focus-box { font-size: 16px; line-height: 1.55; padding: 10px 14px; margin: 10px 0 0; }
+  .objective-box strong, .year-focus-box strong { font-size: 15px; }
+  .char-speech { margin-top: 10px; }
+  .char-speech.is-compact .char-speech-avatar { width: 64px; height: 78px; }
+  .char-speech-text { font-size: 18px; line-height: 1.55; }
+
+  /* 体験: 左に場面絵、右に問題・選択肢・フィードバック */
+  .stage-card-main:has(> .scene-art-step) {
+    display: grid;
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    column-gap: 20px;
+    align-items: start;
+  }
+  .stage-card-main:has(> .scene-art-step) .step-header { grid-column: 1 / -1; }
+  .stage-card-main:has(> .scene-art-step) .scene-art-step { margin: 0; position: sticky; top: 76px; }
+  .stage-card-main:has(> .scene-art-step) .scene-art-step .scene-art-frame { max-width: none; }
+  .stage-card-main:has(> .scene-art-step) .step-body { min-width: 0; }
+  .step-title { font-size: 27px; margin: 6px 0 4px; }
+  .step-prompt { font-size: 18px; line-height: 1.6; margin-bottom: 10px; }
+  .scenario-visual-card { padding: 12px 16px; margin-bottom: 12px; }
+  .svc-title { font-size: 20px; }
+  .svc-body { font-size: 17px; line-height: 1.6; }
+  .choice-list { gap: 10px; }
+  .choice-btn { min-height: 60px; font-size: 19px; line-height: 1.5; padding: 13px 18px; }
+  .choice-num { width: 34px; height: 34px; font-size: 16px; }
+  .feedback-card { margin-top: 12px; padding: 14px 16px; }
+  .feedback-headline { font-size: 20px; }
+  .feedback-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .fb-cell { padding: 9px 12px; }
+  .fb-label { font-size: 13px; }
+  .fb-text { font-size: 16px; line-height: 1.55; }
+}
+
+@media (min-width: 768px) {
+  .stage-shell { padding-top: 8px; }
+  .stage-header-bar { flex-wrap: nowrap; }
+  .stage-breadcrumb { flex-wrap: nowrap; overflow-x: auto; }
+  .crumb { white-space: nowrap; }
+  .intro-layout p { margin-bottom: 6px !important; }
+  .objective-box, .year-focus-box { padding: 8px 13px; margin-top: 8px; }
+  .step-header { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; }
+  .step-header .step-pill-row { margin: 0; }
+  .step-title { margin: 2px 0; }
+  .step-prompt { flex-basis: 100%; margin-bottom: 8px; }
+  .scenario-visual-card { padding: 10px 15px; margin-bottom: 10px; }
+  .choice-btn { min-height: 56px; padding: 11px 17px; }
+  .btn-hint { min-height: 48px; }
+}
+
+@media (min-width: 768px) {
+  .step-prompt { font-size: 17px; }
+  .svc-body { font-size: 16px; line-height: 1.55; }
+  .choice-list { gap: 8px; margin-bottom: 8px; }
+  .choice-btn { font-size: 18px; }
+}

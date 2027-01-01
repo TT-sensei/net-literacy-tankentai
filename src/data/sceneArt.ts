@@ -332,7 +332,7 @@ export function createSceneFigureElement(
   frame.appendChild(img);
 
   const hasNativeCast =
-    art.hasNativeCast || /assets\/scenes\/.+\.png$/.test(art.src);
+    art.hasNativeCast || /assets\/scenes\/.+\.(png|webp)$/.test(art.src);
 
   if (!hasNativeCast && opts.cast && opts.cast.length > 0) {
     const overlay = document.createElement('div');
